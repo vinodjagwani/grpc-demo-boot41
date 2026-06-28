@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+option java_package = "com.example.grpcdemo.proto";
+option java_multiple_files = true;
+
+service OrderService {
+  rpc GetOrder (GetOrderRequest) returns (GetOrderResponse);
+}
+
+message GetOrderRequest {
+  string order_no = 1;
+}
+
+message GetOrderResponse {
+  string order_no = 1;
+  string status = 2;
+  int32 total_qty = 3;
+}

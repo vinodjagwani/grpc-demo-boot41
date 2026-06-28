@@ -1,0 +1,22 @@
+spring:
+  application:
+    name: grpc-demo-boot41
+
+  grpc:
+    server:
+      port: 9090
+      reflection:
+        enabled: true
+      health:
+        enabled: true
+
+    client:
+      channel:
+        order-service:
+          target: static://localhost:9090
+
+management:
+  endpoints:
+    web:
+      exposure:
+        include: health,info,metrics
